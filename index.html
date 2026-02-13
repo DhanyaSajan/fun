@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Luttapi 😈</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background: black;
+  color: white;
+}
+
+section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.page1 { background: #111; }
+.page2 { background: #1a001a; }
+.page3 { background: #330033; }
+.page4 { background: #4d004d; }
+
+h1 {
+  font-size: 48px;
+  margin: 10px;
+}
+
+.animated-name {
+  font-size: 60px;
+  color: #ff66cc;
+  animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.glow {
+  animation: glow 1.8s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff66cc; }
+  to { text-shadow: 0 0 30px #ff1493; }
+}
+
+p {
+  font-size: 22px;
+  max-width: 700px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin-top: 20px;
+  background: #ff1493;
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: white;
+  color: #ff1493;
+}
+
+#noBtn {
+  position: absolute;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  color: #ff4da6;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<section class="page1">
+  <h1 class="glow">⚠️ Restricted Area ⚠️</h1>
+  <p>Only for one certified LUTTAPI.</p>
+  <button onclick="startExperience()">I am Luttapi 😌</button>
+</section>
+
+<section class="page2">
+  <h1 class="animated-name">K P 😈</h1>
+  <p>Nickname: Luttapi</p>
+  <p>Occupation: Stealing my peace & heart</p>
+  <p>Special Ability: Making me smile for no reason</p>
+  <p style="margin-top:20px; font-size:24px; color:#ff99dd;">
+    ലുട്ടാപ്പി... നീ എത്ര ഓടിയാലും എന്റെ കൈയിൽ നിന്നു രക്ഷയില്ല 😌❤️
+  </p>
+  <button onclick="scrollToPage(2)">Continue ↓</button>
+</section>
+
+<section class="page3">
+  <h1 class="glow">True Facts about you 😂</h1>
+  <p>🧃 Ikili ullathu arkaa. Ninnaku</p>
+  <p>🎭 Challi adikanathu aara. Neee</p>
+  <p>😌 Avansanm thaliyathu aara. Njan</p>
+  <p>😌 Ente samadhanam kalyanathu aara. Nee</p>
+  <p>❤️ But....Still my favorite human.</p>
+  <button onclick="scrollToPage(3)">Continue ↓</button>
+</section>
+
+<section class="page4">
+  <h1 class="glow">One Serious Thing 😌❤️</h1>
+  <p>
+    You are my green forest. 🌿 ayyadaaa ennu njan parayulaa 
+    ennal pinne nee super aanenu paranjalo...athum njan parayula mwone........
+    Pakshe karyam elaam kaivitupoyapo you were always there with me.  
+    Ente aduthu enthelum karyangal paranju nee avasanm enne chiripikum. 
+    Enthoke paranjaalum ninte cute smile kaanumbo Tanu njan chirikaru
+  </p>
+
+  <p style="margin-top:20px;">
+    Nammude lyfil kurem challenges elm varan poneyulu..elaam nammalu readyavanam
+    Nammude edayil Kuram mood outum preshnangalum elama varan kedakanindu.
+    But athelaam nammalu handle Cheyan padikum. padikanm 
+    Because what we have is bigger than small fights. 🤍
+  </p>
+
+  <button onclick="scrollToPage(4)">Final Question ↓</button>
+</section>
+
+<section class="page5">
+  <div id="countdownBox">
+    <h1 class="glow" id="countdownNumber">3</h1>
+  </div>
+
+  <div id="questionBox" style="display:none;">
+    <h1 class="glow">Important Question 😌</h1>
+    <p>Are you mine?</p>
+    <button id="yesBtn" onclick="yes()">YES</button>
+    <button id="noBtn" onmouseover="startRunning()">No</button>
+  </div>
+</section>
+
+<script>
+function startExperience() {
+  var music = document.getElementById("bgMusic");
+  music.volume = 0.5;
+  music.play();
+  document.querySelector(".page2").scrollIntoView({behavior:"smooth"});
+}
+
+function scrollToPage(index) {
+  document.querySelectorAll("section")[index].scrollIntoView({behavior:"smooth"});
+
+  // If going to page5 (index 4), start countdown
+  if (index === 4) {
+    setTimeout(startCountdown, 500);
+  }
+}
+
+/* YES BUTTON */
+function yes() {
+  // Overlay (does NOT remove body so music continues)
+  var overlay = document.createElement("div");
+  overlay.style.position = "fixed";
+  overlay.style.top = "0";
+  overlay.style.left = "0";
+  overlay.style.width = "100%";
+  overlay.style.height = "100vh";
+  overlay.style.background = "black";
+  overlay.style.display = "flex";
+  overlay.style.flexDirection = "column";
+  overlay.style.justifyContent = "center";
+  overlay.style.alignItems = "center";
+  overlay.style.textAlign = "center";
+  overlay.style.color = "#ff66cc";
+  overlay.style.fontFamily = "Fredoka";
+  overlay.style.overflow = "hidden";
+  overlay.innerHTML = `
+    <h1 style="font-size:65px;">🎉 Stuck With Me 😈❤️</h1>
+    <p style="font-size:28px;">No escape, Luttapi.</p>
+  `;
+  document.body.appendChild(overlay);
+
+  explodeHearts();
+}
+
+function startCountdown() {
+  let count = 3;
+  const countdownEl = document.getElementById("countdownNumber");
+
+  const interval = setInterval(() => {
+    count--;
+    if (count > 0) {
+      countdownEl.innerText = count;
+    } else {
+      clearInterval(interval);
+      document.getElementById("countdownBox").style.display = "none";
+      document.getElementById("questionBox").style.display = "block";
+    }
+  }, 1000);
+}
+
+/* FAST MOVING BUT STAYS INSIDE SCREEN */
+let runningStarted = false;
+let runInterval;
+
+function startRunning() {
+  if (!runningStarted) {
+    runningStarted = true;
+
+    var btn = document.getElementById("noBtn");
+
+    // Wait 1 second before chaos
+    setTimeout(() => {
+
+      btn.style.position = "fixed";
+
+      runInterval = setInterval(() => {
+        var maxX = window.innerWidth - btn.offsetWidth - 20;
+        var maxY = window.innerHeight - btn.offsetHeight - 20;
+
+        var randomX = Math.random() * maxX;
+        var randomY = Math.random() * maxY;
+
+        btn.style.left = randomX + "px";
+        btn.style.top = randomY + "px";
+      }, 250); // speed (lower = faster)
+
+    }, 1000); // 1 second suspense 😈
+  }
+}
+
+/* FLOATING HEARTS */
+setInterval(function() {
+  var heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+  document.body.appendChild(heart);
+  setTimeout(function(){ heart.remove(); }, 6000);
+}, 400);
+
+/* HEART EXPLOSION */
+function explodeHearts() {
+  for (let i = 0; i < 80; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.style.position = "fixed";
+    heart.style.left = "50%";
+    heart.style.top = "50%";
+    heart.style.fontSize = "25px";
+    heart.style.pointerEvents = "none";
+
+    let x = (Math.random() - 0.5) * 800;
+    let y = (Math.random() - 0.5) * 800;
+
+    heart.style.transition = "1s ease-out";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.style.transform = `translate(${x}px, ${y}px)`;
+      heart.style.opacity = 0;
+    }, 10);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 1000);
+  }
+}
+</script>
+
+</body>
+</html>
